@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<!--
+  文件名称：site/resume.html
+  文件职责：公开匿名版单页 A4 可打印成长档案（部署于 GitHub Pages）。
+  安全边界：统一使用网名「养一条鲸鱼」，严格隐藏真实姓名、学校名、学院班级与手机号，仅保留 QQ 邮箱与 GitHub 主页。
+  打印规范：@page { size: A4; margin: 0 }，浏览器 Ctrl+P 可直接导出标准单页 A4 PDF。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>养一条鲸鱼 - 在线成长档案（嵌入式方向）</title>
+  <style>
+    /* 页面尺寸设定：打印时强制标准 A4 且消除浏览器默认页眉页脚边距 */
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    :root {
+      --primary: #1f3a5f;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border-light: #d1d5db;
+      --bg-screen: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-screen);
+      color: var(--text-main);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+      font-size: 9.8pt;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 屏幕预览顶部操作栏：提供返回主页与打印导出 PDF 功能，打印时自动隐藏 */
+    .print-toolbar {
+      max-width: 210mm;
+      margin: 14px auto 0;
+      padding: 9px 16px;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 4px;
+      font-size: 9.2pt;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-back {
+      color: var(--primary);
+      text-decoration: none;
+      border: 1px solid #cbd5e1;
+      padding: 4px 11px;
+      border-radius: 3px;
+      font-size: 9pt;
+      background-color: #f8fafc;
+      white-space: nowrap;
+    }
+
+    .btn-back:hover {
+      border-color: var(--primary);
+    }
+
+    .print-toolbar button {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 3px;
+      font-size: 9pt;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .print-toolbar button:hover {
+      opacity: 0.92;
+    }
+
+    /* 标准 A4 纸张容器：固定 210mm × 297mm，防止内容溢出产生第二页 */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 14px auto 24px;
+      padding: 13mm 15mm;
+      background-color: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+
+    .header {
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 5px;
+    }
+
+    .name {
+      font-size: 19pt;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 1px;
+      line-height: 1.2;
+    }
+
+    .target-role {
+      font-size: 10.2pt;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .contact-line {
+      font-size: 9.4pt;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .contact-line a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .contact-sep {
+      margin: 0 8px;
+      color: #9ca3af;
+    }
+
+    .section {
+      margin-bottom: 11px;
+    }
+
+    .section-title {
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: 1px solid var(--primary);
+      padding-bottom: 2px;
+      margin-bottom: 7px;
+      letter-spacing: 0.5px;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 3px;
+    }
+
+    .entry-title {
+      font-size: 10.1pt;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .entry-meta {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 9.4pt;
+    }
+
+    .entry-date {
+      font-size: 9.2pt;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .skill-list {
+      list-style: none;
+    }
+
+    .skill-list li {
+      margin-bottom: 3px;
+      font-size: 9.7pt;
+    }
+
+    .skill-label {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .bullet-list {
+      padding-left: 16px;
+      margin-top: 3px;
+    }
+
+    .bullet-list li {
+      margin-bottom: 3px;
+      font-size: 9.6pt;
+      text-align: justify;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .print-toolbar {
+        display: none !important;
+      }
+
+      .page {
+        margin: 0 !important;
+        box-shadow: none !important;
+        width: 210mm;
+        height: 297mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-toolbar">
+    <span>导出提示：Ctrl+P → 目标打印机选「另存为 PDF」 → 纸张 A4 → 边距 无 → 勾选「背景图形」</span>
+    <div class="toolbar-actions">
+      <a class="btn-back" href="./index.html">返回主页</a>
+      <button type="button" onclick="window.print()">打印 / 导出 PDF</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="header">
+      <div class="name-row">
+        <h1 class="name">养一条鲸鱼</h1>
+        <span class="target-role">方向：嵌入式与软硬件工程</span>
+      </div>
+      <div class="contact-line">
+        <span>邮箱：3269890146@qq.com</span>
+        <span class="contact-sep">|</span>
+        <span>GitHub：<a href="https://github.com/3269890146" target="_blank" rel="noopener noreferrer">github.com/3269890146</a></span>
+        <span class="contact-sep">|</span>
+        <span>主页：<a href="https://3269890146.github.io/resume/" target="_blank" rel="noopener noreferrer">3269890146.github.io/resume</a></span>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">学业背景</h2>
+      <div class="entry-header">
+        <div class="entry-title">
+          工科本科在读
+          <span class="entry-meta"> ｜ 测控技术与仪器相关方向（大一在读）</span>
+        </div>
+        <div class="entry-date">2026 – 2030</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">专业技能</h2>
+      <ul class="skill-list">
+        <li><span class="skill-label">编程语言：</span>C 语言（掌握基础语法，学习进度至指针）</li>
+        <li><span class="skill-label">硬件与 EDA 工具：</span>了解嘉立创EDA、STM32CubeMX、VS Code 的基本使用</li>
+        <li><span class="skill-label">动手能力：</span>手工焊接贴片元器件（独立完成圣诞树小夜灯整板焊接）、万用表基础使用</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">代表项目经历</h2>
+
+      <div class="entry-header">
+        <div class="entry-title">
+          3D 互锁圣诞树小夜灯
+          <span class="entry-meta"> ｜ 个人项目 ｜ STC8G1K08A · 嘉立创EDA</span>
+        </div>
+        <div class="entry-date">2026.11 – 2026.12</div>
+      </div>
+      <ul class="bullet-list">
+        <li>主导项目需求设计与整体落地，确定圆形底座与双树片三板互锁结构方案，实现 Type-C 供电与电容触摸多档呼吸灯效切换。</li>
+        <li>独立完成 STC8G1K08A 单片机、MOSFET、触摸芯片、Type-C 座及贴片 LED 等全部元器件的手工焊接、组装与上电调试，实物稳定运行。</li>
+      </ul>
+
+      <div class="entry-header" style="margin-top: 9px;">
+        <div class="entry-title">
+          STM32 外设入门实验
+          <span class="entry-meta"> ｜ 自学项目 ｜ STM32F103C8T6 · STM32CubeMX · HAL 库</span>
+        </div>
+        <div class="entry-date">2026.11 – 2026.12</div>
+      </div>
+      <ul class="bullet-list">
+        <li>基于 STM32F103C8T6 与 STM32CubeMX/HAL 库，完成 EXTI 外部中断、UART+DMA 串口不定长收发、I2C OLED 双屏联动及 TIM2 硬件秒表 4 个外设实验，全部通过真机验证。</li>
+        <li>实现 PA0 内部下拉输入控制 PC13 LED 翻转，结合 SysTick 1ms 硬件节拍完成按键消抖，通过 ARM GCC 编译与 OpenOCD 烧录验证。</li>
+      </ul>
+
+      <div class="entry-header" style="margin-top: 9px;">
+        <div class="entry-title">
+          校园离线课表 Android 客户端
+          <span class="entry-meta"> ｜ 个人项目 ｜ Android WebView · HTML5</span>
+        </div>
+        <div class="entry-date">2026.12</div>
+      </div>
+      <ul class="bullet-list">
+        <li>针对教务系统查看课表不便的痛点，策划并落地轻量化离线课表客户端（约 80 KB），支持全学期周/日视图切换、单双周识别、夏秋令时作息与本地个人备注持久化。</li>
+        <li>打通统一身份认证（CAS）自动登录与一键同步课表流程，完成多版本迭代（v1.0–v1.2）及安装包签名校验。</li>
+      </ul>
+
+      <div class="entry-header" style="margin-top: 9px;">
+        <div class="entry-title">
+          手机远程 AI 终端控制 App 与公网穿透服务
+          <span class="entry-meta"> ｜ 个人极客项目 ｜ Android · Node.js · HTTPS 隧道</span>
+        </div>
+        <div class="entry-date">2026.11</div>
+      </div>
+      <ul class="bullet-list">
+        <li>设计并落地零外链暗黑移动客户端（74.6 KB）与本地零依赖 Node.js 桥接服务，实现目录浏览、文件预览、模式切换与流式终端输出控制。</li>
+        <li>集成 Token 鉴权与三引擎公网 HTTPS 自动回退隧道，完成 4G/5G 环境下远程交互端到端实测。</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
