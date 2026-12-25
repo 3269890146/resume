@@ -9,7 +9,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>养一条鲸鱼 · 嵌入式与软硬件作品展厅</title>
+  <title>养一条鲸鱼 · 嵌入式与软硬件作品展厅（17项工程实践）</title>
   <style>
     /* 全局色彩变量与版面基准 */
     :root {
@@ -410,6 +410,20 @@
       gap: 13px;
     }
 
+    /* 单行跨两列强调卡片：用于奇数项收尾对齐 */
+    .project-card-wide {
+      grid-column: 1 / -1;
+    }
+
+    .card-link {
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      align-self: flex-start;
+    }
+
     .project-head {
       display: flex;
       justify-content: space-between;
@@ -752,8 +766,8 @@
       </a>
       <nav class="nav-links" aria-label="主导航">
         <a class="nav-anchor" href="#hardware">核心硬件</a>
-        <a class="nav-anchor" href="#engineering">软硬工程</a>
-        <a class="nav-anchor" href="#geek">极客工具链</a>
+        <a class="nav-anchor" href="#engineering">开源与软硬工程</a>
+        <a class="nav-anchor" href="#geek">自动化与3D</a>
         <a class="nav-anchor" href="#skills">技能轨迹</a>
         <a class="btn btn-primary" href="./resume.html">在线档案 / 导出 PDF</a>
       </nav>
@@ -772,7 +786,7 @@
             </div>
             <h1 class="hero-title">养一条鲸鱼</h1>
             <p class="hero-subtitle">
-              热衷把想法做成可运行实物的工科在读生（2026–2030）。围绕 STM32 单片机外设、双层 PCB 设计、物联网改造、Android 轻量客户端以及多智能体工作流持续积累工程实战作品。
+              热衷把想法做成可运行实物的工科在读生（2026–2030）。围绕 STM32 单片机外设与无线控制、离线 GPU 开源工具、双层/沉金 PCB、Multisim 仿真、CAD 自动化与 3D 交互持续积累工程作品。
             </p>
           </div>
           <div class="hero-actions">
@@ -881,11 +895,11 @@
           </ul>
         </article>
 
-        <!-- 2. STM32F103C8T6 外设入门实验 -->
+        <!-- 2. STM32F103C8T6 外设与蓝牙无线控制实战 -->
         <article class="project-card">
           <div class="project-head">
             <div>
-              <h3 class="project-title">STM32F103C8T6 外设入门实验</h3>
+              <h3 class="project-title">STM32F103C8T6 外设与蓝牙控制实战</h3>
             </div>
             <span class="project-date">2026.11 – 2026.12</span>
           </div>
@@ -894,40 +908,40 @@
             <span class="chip">STM32F103C8T6</span>
             <span class="chip">STM32CubeMX</span>
             <span class="chip">HAL 库</span>
-            <span class="chip">ARM GCC / OpenOCD</span>
-            <span class="chip">ST-LINK/V2.1</span>
+            <span class="chip">HC-05 蓝牙</span>
+            <span class="chip">PWM / OpenOCD</span>
           </div>
 
           <div class="highlight-box">
-            <div><strong>核心工作：</strong>基于个人 STM32F103C8T6 核心板亲手接线、配置 CubeMX 并调试烧录，已完成逐项真机实测与原理验证。</div>
+            <div><strong>核心工作：</strong>基于 STM32F103C8T6 核心板亲手接线、配置并烧录调试；在零代码投喂下独立手写按键消抖与外部中断固件，完成逐项真机实测。</div>
           </div>
 
           <ul class="lab-list">
             <li class="lab-item">
               <div>
-                <div class="lab-name">Lesson01 · EXTI 外部中断</div>
-                <div class="lab-detail">PA0 触发中断 + HAL_GetTick() 200ms 非阻塞消抖切换 PC13 快慢闪</div>
+                <div class="lab-name">零参考独立手写 · EXTI 中断与按键消抖</div>
+                <div class="lab-detail">KS_02 / KS_03：独立手写 HAL_GPIO_EXTI_Callback + static/HAL_GetTick() 非阻塞防抖</div>
+              </div>
+              <span class="lab-badge">独立通关</span>
+            </li>
+            <li class="lab-item">
+              <div>
+                <div class="lab-name">Lesson06 · HC-05 手机蓝牙无线控灯</div>
+                <div class="lab-detail">USART3 (PB10/PB11, 9600) + DMA 不定长收发，手机指令实时控 PC13 并原样回传</div>
               </div>
               <span class="lab-badge">已真机验证</span>
             </li>
             <li class="lab-item">
               <div>
-                <div class="lab-name">Lesson02 · UART + DMA 不定长收发</div>
-                <div class="lab-detail">USART1 接收空闲中断 + DMA 搬运，实现串口原样回显与指令控灯</div>
+                <div class="lab-name">Lesson05 · TIM2 软件 PWM 呼吸灯</div>
+                <div class="lab-detail">TIM2 100us 中断内软件模拟 100Hz PWM 占空比比较器，12ms 步进实现平滑呼吸</div>
               </div>
               <span class="lab-badge">已真机验证</span>
             </li>
             <li class="lab-item">
               <div>
-                <div class="lab-name">Lesson03 · 串口与 I2C OLED 双屏联动</div>
-                <div class="lab-detail">400kHz I2C DMA 刷新 OLED，接收串口字符串并实时上屏显示</div>
-              </div>
-              <span class="lab-badge">已真机验证</span>
-            </li>
-            <li class="lab-item">
-              <div>
-                <div class="lab-name">Lesson04 · TIM2 硬件精准秒表</div>
-                <div class="lab-detail">PSC=7199 / ARR=9999 产生 1s 定时中断驱动秒表，全程零 HAL_Delay</div>
+                <div class="lab-name">Lesson02/03/04 · 串口 DMA / OLED / 硬件秒表</div>
+                <div class="lab-detail">USART1+DMA 空闲中断、400kHz I2C OLED 联动、TIM2 1s 精准秒表（零 HAL_Delay）</div>
               </div>
               <span class="lab-badge">已真机验证</span>
             </li>
@@ -943,15 +957,96 @@
       </div>
     </section>
 
-    <!-- 板块 B：软硬件工程与移动端开发 -->
+    <!-- 板块 B：软硬件工程、开源与仿真设计 -->
     <section id="engineering" class="section">
       <div class="section-head">
-        <h2 class="section-title">二、软硬件工程与移动端开发</h2>
-        <span class="section-desc">Android 客户端、内网穿透服务、双层 PCB 设计与物联网方案</span>
+        <h2 class="section-title">二、软硬件工程、开源项目与电路仿真</h2>
+        <span class="section-desc">MIT 开源工具、赛事检索系统、Multisim 仿真、特色工艺 PCB 与移动端应用</span>
       </div>
 
       <div class="projects-grid">
-        <!-- 3. 校园离线课表 Android 客户端 -->
+        <!-- 3. Win GPU Long OCR 开源项目 -->
+        <article class="project-card">
+          <div class="project-head">
+            <div>
+              <h3 class="project-title">Win GPU Long OCR（MIT 开源长图识别）</h3>
+            </div>
+            <span class="status-pill status-done">已开源上线</span>
+          </div>
+          <div class="tech-chips">
+            <span class="chip">Python</span>
+            <span class="chip">DirectML GPU</span>
+            <span class="chip">RapidOCR</span>
+            <span class="chip">PowerShell</span>
+          </div>
+          <ul class="project-bullets">
+            <li>脱敏抽离并开源发布 Windows 离线 GPU 长图转文字工具，实现自动重叠切片、双向数值/否定词防冲突去重及 64 位安全 Unicode 剪贴板写入。</li>
+            <li>配套三合一 PowerShell 入口（拖图/双击剪贴板/CLI）与标准 AI 插件规范；单测 4/4 通过，3 片 18 行中英文长图 GPU 推理 1.91 秒零重复。</li>
+          </ul>
+          <a class="card-link" href="https://github.com/3269890146/win-gpu-long-ocr" target="_blank" rel="noopener noreferrer">查看 GitHub 开源仓库 →</a>
+        </article>
+
+        <!-- 4. 2027 巴哈大赛规则极速检索与预检系统 -->
+        <article class="project-card">
+          <div class="project-head">
+            <div>
+              <h3 class="project-title">2027 巴哈大赛规则极速检索与预检系统</h3>
+            </div>
+            <span class="status-pill status-done">六轮验收封板</span>
+          </div>
+          <div class="tech-chips">
+            <span class="chip">RTX 3060 GPU OCR</span>
+            <span class="chip">OpenCV</span>
+            <span class="chip">条款边界检索</span>
+            <span class="chip">13/13 回归</span>
+          </div>
+          <ul class="project-bullets">
+            <li>构建桌面拖长图离线 GPU 切片识字、单多选识别与规则条款毫秒级检索工具链（严格条款边界匹配 + 跨页续接 + UTF-8 字节预算控制）。</li>
+            <li>历经六轮防御性工程迭代与独立验收封板，全量隔离回归套件 13/13 通过（15 主例及 2 扩展变体），三套真卷逐字节一致稳定输出。</li>
+          </ul>
+        </article>
+
+        <!-- 5. 直流可调稳压电源 Multisim 14.3 仿真重构 -->
+        <article class="project-card">
+          <div class="project-head">
+            <div>
+              <h3 class="project-title">LM317AH + TIP2955G 直流可调稳压电源仿真</h3>
+            </div>
+            <span class="status-pill status-done">GUI 实测收敛</span>
+          </div>
+          <div class="tech-chips">
+            <span class="chip">Multisim 14.3</span>
+            <span class="chip">扩流稳压拓扑</span>
+            <span class="chip">11 网络全连通</span>
+            <span class="chip">XML 网表排错</span>
+          </div>
+          <ul class="project-bullets">
+            <li>完整构建 220Vrms/50Hz 降压整流滤波与 LM317AH + TIP2955G 扩流可调稳压电源电路（含示波器与双表检测链路），实现 11 网络全连通零悬空。</li>
+            <li>根治 <code>.ms14</code> XML 换行转义引起的跨机打开网表弹窗与连线穿框问题，COM 仿真收敛且真实 GUI 打开零报错弹窗。</li>
+          </ul>
+        </article>
+
+        <!-- 6. 双面彩印局部沉金 NFC 卡片 PCB -->
+        <article class="project-card">
+          <div class="project-head">
+            <div>
+              <h3 class="project-title">双面彩印局部沉金 NFC 卡片 PCB（R2/R3）</h3>
+            </div>
+            <span class="status-pill status-design">双版本 0-DRC</span>
+          </div>
+          <div class="tech-chips">
+            <span class="chip">嘉立创EDA专业版</span>
+            <span class="chip">0.8mm 双面彩印</span>
+            <span class="chip">局部沉金工艺</span>
+            <span class="chip">NFC 天线</span>
+          </div>
+          <ul class="project-bullets">
+            <li>完成 0.8mm 厚度双面彩印 + 局部沉金 NFC 卡片双版本设计，兼容 50pF CUID 裸板（R2）与 NT3H2111 SMT 全包（R3）工艺路线。</li>
+            <li>定位并修复第 3 圈线圈局部自短接实现欧拉路径零分叉，双版本重开均通过严格 0-DRC 校验并导出全套 Gerber 制造包。</li>
+          </ul>
+        </article>
+
+        <!-- 7. 校园离线课表 Android 客户端 -->
         <article class="project-card">
           <div class="project-head">
             <div>
@@ -1033,15 +1128,55 @@
       </div>
     </section>
 
-    <!-- 板块 C：系统极客、3D 可视化与 AI 工作流工程 -->
+    <!-- 板块 C：工业自动化、3D 数字孪生与 AI 工程工具链 -->
     <section id="geek" class="section">
       <div class="section-head">
-        <h2 class="section-title">三、系统极客、3D 可视化与 AI 工程工具链</h2>
-        <span class="section-desc">WebGL2 展示、底层系统恢复、多智能体协同与实时语音桥接</span>
+        <h2 class="section-title">三、工业自动化、3D 数字孪生与 AI 工具链</h2>
+        <span class="section-desc">CATIA 自动化、GIS 3D 沙盘、WebGL 离线创意网页、底层系统与多智能体工作流</span>
       </div>
 
       <div class="projects-grid">
-        <!-- 7. 灵枢·琉璃千象 3D 交互展馆 -->
+        <!-- 11. CATIA V5 机械工程自动化流水线 -->
+        <article class="project-card">
+          <div class="project-head">
+            <div>
+              <h3 class="project-title">CATIA V5 机械工程自动化与 STEP 核验流水线</h3>
+            </div>
+            <span class="status-pill status-design">阶段一收口</span>
+          </div>
+          <div class="tech-chips">
+            <span class="chip">CATIA V5</span>
+            <span class="chip">Python 批处理</span>
+            <span class="chip">STEP 拓扑校验</span>
+            <span class="chip">pytest 17 单测</span>
+          </div>
+          <ul class="project-bullets">
+            <li>搭建许可隔离运行时与参数化四孔板批处理建模脚本，打通原生 <code>.CATPart</code> 自动建模、改长、保存关闭与重开回读闭环。</li>
+            <li>配套 STEP 几何检查器验证两件四孔板闭合实体（14 连通面、4 个 6mm 通孔精度对齐），建立 17 项单元测试回归框架。</li>
+          </ul>
+        </article>
+
+        <!-- 12. 山地校园 3D 数字孪生与交互沙盘（匿名去校名） -->
+        <article class="project-card">
+          <div class="project-head">
+            <div>
+              <h3 class="project-title">山地校园 3D 数字孪生与交互沙盘（阶段一）</h3>
+            </div>
+            <span class="status-pill status-done">阶段一完工</span>
+          </div>
+          <div class="tech-chips">
+            <span class="chip">Blender 5.3</span>
+            <span class="chip">30m DEM / OSM</span>
+            <span class="chip">Vite + Three.js</span>
+            <span class="chip">11.12 MB GLB</span>
+          </div>
+          <ul class="project-bullets">
+            <li>融合高清卫星影像、OSM 矢量与 30m DEM 高程数据，经 Blender 参数化管线建模 40 栋建筑与 14 块山地台地并导出 11.12 MB <code>.glb</code>。</li>
+            <li>开发支持 WASD 真实爬坡漫步、大地图传送、三态光照与录屏的 WebGL 交互沙盘，浏览器端 0 报错通过验收。</li>
+          </ul>
+        </article>
+
+        <!-- 13. 灵枢·琉璃千象 3D 交互展馆 -->
         <article class="project-card">
           <div class="project-head">
             <div>
@@ -1101,7 +1236,7 @@
           </ul>
         </article>
 
-        <!-- 10. QQ 智能对话桥接与本地语音合成系统 -->
+        <!-- 16. QQ 智能对话桥接与本地语音合成系统 -->
         <article class="project-card">
           <div class="project-head">
             <div>
@@ -1120,6 +1255,28 @@
             <li>串联本地 GPT-SoVITS 语音合成与 RVC 实时变声链路（真机语音投递验收通过），并同步搭建基于本地知识库的个人思维档案系统。</li>
           </ul>
         </article>
+
+        <!-- 17. 原创零外链交互数字艺术与 3D 节日网页合集 -->
+        <article class="project-card project-card-wide">
+          <div class="project-head">
+            <div>
+              <h3 class="project-title">原创零外链交互数字艺术与 3D 节日网页合集（3 件套）</h3>
+            </div>
+            <span class="status-pill status-done">全部离线验收</span>
+          </div>
+          <div class="tech-chips">
+            <span class="chip">原生 WebGL1 HDR</span>
+            <span class="chip">9-tap Bloom</span>
+            <span class="chip">17,777 粒子</span>
+            <span class="chip">Canvas + Web Audio</span>
+            <span class="chip">零外链单文件 HTML</span>
+          </div>
+          <ul class="project-bullets">
+            <li><strong>《深渊有光》（230.5 KB）</strong>：Canvas + Web Audio 现场合成深海声场的原创互动装置，五视口 34 张截图验收与 82/82 自动化交互断言全通过。</li>
+            <li><strong>《星夜鎏金》3D 粒子圣诞树（153 KB）</strong>：原生 WebGL1 HDR + 双轮 Bloom + 17,777 粒子 + 物理建模八音盒，桌面与手机双端 <code>file://</code> 离线 0 报错通过。</li>
+            <li><strong>《圣诞雪夜》手机互动圣诞树（2.84 MB）</strong>：支持旋转缩放、爱心变形、八份礼物拆解与许愿贺卡生成，六视口 42 项检查通过。</li>
+          </ul>
+        </article>
       </div>
     </section>
 
@@ -1132,16 +1289,16 @@
 
       <div class="skills-grid">
         <div class="skill-card">
-          <h3>编程语言</h3>
-          <p>C 语言（掌握基础语法，学习进度至指针；结合 STM32 外设工程实践持续巩固）。</p>
+          <h3>嵌入式与编程</h3>
+          <p>C 语言（指针与外设编程），能零参考使用 CubeMX + HAL 库编写中断与消抖固件；了解 Python GPU OCR 与 PowerShell 自动化脚本。</p>
         </div>
         <div class="skill-card">
-          <h3>硬件与 EDA 工具</h3>
-          <p>了解嘉立创EDA、STM32CubeMX、VS Code 基本使用，熟悉调试器烧录与串口联调流程。</p>
+          <h3>硬件与仿真工具</h3>
+          <p>了解嘉立创EDA专业版（双层板电源分级、局部沉金 NFC 方案）、Multisim 14.3 稳压电源仿真、VS Code 与 ARM GCC / OpenOCD。</p>
         </div>
         <div class="skill-card">
           <h3>仪器与动手能力</h3>
-          <p>具备贴片元器件手工焊接实践（独立完成圣诞树小夜灯整板焊接）与万用表基础使用能力。</p>
+          <p>具备贴片元器件整板手工焊接（圣诞树小夜灯 v2）、ST-LINK 调试烧录、蓝牙串口联调与万用表基础使用能力。</p>
         </div>
       </div>
 
@@ -1155,12 +1312,12 @@
           <div class="tl-content"><strong>STM32 寄存器入门、底层救砖与 F407 PCB 方案</strong> —— 跑通 PA0 控 PC13 烧录；完成手机远程客户端 v2.0、实机线刷救砖及 F407 0-DRC 双层板定稿。</div>
         </div>
         <div class="tl-item">
-          <div class="tl-date">2026.11 – 2026.12</div>
-          <div class="tl-content"><strong>3D 互锁圣诞树小夜灯 v2 实物完工</strong> —— 提出多档触摸呼吸灯需求，独立完成整板贴片手工焊接与上电调试。</div>
+          <div class="tl-date">2026.12 上旬</div>
+          <div class="tl-content"><strong>圣诞树 v2 完工、3D 沙盘与校园应用落地</strong> —— 独立手工焊接圣诞树整板并调试点亮；落地山地校园 3D 沙盘、校园离线课表 v1.2 及 Multisim 稳压电源仿真。</div>
         </div>
         <div class="tl-item">
-          <div class="tl-date">2026.12（当前）</div>
-          <div class="tl-content"><strong>STM32 外设通关与校园应用落地</strong> —— 完成 EXTI / UART+DMA / I2C OLED / TIM2 真机验证并吃透 PWM 原理；落地校园离线课表 v1.2 与 3D 数字展馆。</div>
+          <div class="tl-date">2026.12 下旬（当前）</div>
+          <div class="tl-content"><strong>STM32 蓝牙/独立中断通关与开源发布</strong> —— 真机跑通 PWM 呼吸灯与 HC-05 蓝牙控灯，零参考手写 EXTI 固件；完成巴哈规则检索 6 轮封板、NFC 沉金卡 0-DRC、CATIA 自动化阶段一及 <strong>Win GPU Long OCR</strong> MIT 开源发布。</div>
         </div>
       </div>
     </section>
