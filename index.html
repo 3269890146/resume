@@ -9,7 +9,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>养一条鲸鱼 · 嵌入式与软硬件作品展厅（17项工程实践）</title>
+  <title>养一条鲸鱼 · 嵌入式与软硬件作品展厅（12项已完工成品）</title>
   <style>
     /* 全局色彩变量与版面基准 */
     :root {
@@ -767,7 +767,7 @@
       <nav class="nav-links" aria-label="主导航">
         <a class="nav-anchor" href="#hardware">核心硬件</a>
         <a class="nav-anchor" href="#engineering">开源与软硬工程</a>
-        <a class="nav-anchor" href="#geek">自动化与3D</a>
+        <a class="nav-anchor" href="#geek">极客与3D</a>
         <a class="nav-anchor" href="#skills">技能轨迹</a>
         <a class="btn btn-primary" href="./resume.html">在线档案 / 导出 PDF</a>
       </nav>
@@ -786,7 +786,7 @@
             </div>
             <h1 class="hero-title">养一条鲸鱼</h1>
             <p class="hero-subtitle">
-              热衷把想法做成可运行实物的工科在读生（2026–2030）。围绕 STM32 单片机外设与无线控制、离线 GPU 开源工具、双层/沉金 PCB、Multisim 仿真、CAD 自动化与 3D 交互持续积累工程作品。
+              热衷把想法做成可运行实物的工科在读生（2026–2030）。围绕 STM32 单片机外设与无线控制、实物硬件焊接、离线 GPU 开源工具、Multisim 电路仿真与移动端开发持续积累已验收成品。
             </p>
           </div>
           <div class="hero-actions">
@@ -957,11 +957,11 @@
       </div>
     </section>
 
-    <!-- 板块 B：软硬件工程、开源与仿真设计 -->
+    <!-- 板块 B：开源项目、赛事工程与电路仿真 -->
     <section id="engineering" class="section">
       <div class="section-head">
-        <h2 class="section-title">二、软硬件工程、开源项目与电路仿真</h2>
-        <span class="section-desc">MIT 开源工具、赛事检索系统、Multisim 仿真、特色工艺 PCB 与移动端应用</span>
+        <h2 class="section-title">二、开源项目、赛事工程与电路仿真</h2>
+        <span class="section-desc">MIT 开源工具、巴哈检索系统、Multisim 仿真与校园 Android 客户端（全部闭环完工）</span>
       </div>
 
       <div class="projects-grid">
@@ -1026,27 +1026,7 @@
           </ul>
         </article>
 
-        <!-- 6. 双面彩印局部沉金 NFC 卡片 PCB -->
-        <article class="project-card">
-          <div class="project-head">
-            <div>
-              <h3 class="project-title">双面彩印局部沉金 NFC 卡片 PCB（R2/R3）</h3>
-            </div>
-            <span class="status-pill status-design">双版本 0-DRC</span>
-          </div>
-          <div class="tech-chips">
-            <span class="chip">嘉立创EDA专业版</span>
-            <span class="chip">0.8mm 双面彩印</span>
-            <span class="chip">局部沉金工艺</span>
-            <span class="chip">NFC 天线</span>
-          </div>
-          <ul class="project-bullets">
-            <li>完成 0.8mm 厚度双面彩印 + 局部沉金 NFC 卡片双版本设计，兼容 50pF CUID 裸板（R2）与 NT3H2111 SMT 全包（R3）工艺路线。</li>
-            <li>定位并修复第 3 圈线圈局部自短接实现欧拉路径零分叉，双版本重开均通过严格 0-DRC 校验并导出全套 Gerber 制造包。</li>
-          </ul>
-        </article>
-
-        <!-- 7. 校园离线课表 Android 客户端 -->
+        <!-- 6. 校园离线课表 Android 客户端 -->
         <article class="project-card">
           <div class="project-head">
             <div>
@@ -1065,8 +1045,18 @@
             <li>打通统一身份认证（CAS）自动记住登录与一键同步课表流程，完成多版本迭代及 <code>apksigner</code> v2/v3 数字签名校验。</li>
           </ul>
         </article>
+      </div>
+    </section>
 
-        <!-- 4. 手机远程 AI 终端控制 App 与公网穿透服务 -->
+    <!-- 板块 C：移动端、系统极客与离线创意作品 -->
+    <section id="geek" class="section">
+      <div class="section-head">
+        <h2 class="section-title">三、移动端、系统极客与离线创意作品</h2>
+        <span class="section-desc">远程控制客户端、WebGL 离线互动网页、底层系统恢复与多智能体工具链</span>
+      </div>
+
+      <div class="projects-grid">
+        <!-- 7. 手机远程 AI 终端控制 App 与公网穿透服务 -->
         <article class="project-card">
           <div class="project-head">
             <div>
@@ -1086,97 +1076,7 @@
           </ul>
         </article>
 
-        <!-- 5. STM32F407 双层核心板 PCB 方案 -->
-        <article class="project-card">
-          <div class="project-head">
-            <div>
-              <h3 class="project-title">STM32F407ZGT6 双层核心板 PCB 方案</h3>
-            </div>
-            <span class="status-pill status-design">0-DRC 方案定稿</span>
-          </div>
-          <div class="tech-chips">
-            <span class="chip">嘉立创EDA专业版</span>
-            <span class="chip">1.6mm 双层板</span>
-            <span class="chip">电源分级布线</span>
-            <span class="chip">140 网络全连通</span>
-          </div>
-          <ul class="project-bullets">
-            <li>立足低成本双层板工艺与直接插接 2.54mm 面包板需求，制定双排针 1800/2000 mil 对齐与底面平整约束，将高大结构件统一规划至顶层。</li>
-            <li>落实 5V/3.3V/敏感模拟电源分级加粗与 USB 差分线宽规范，完成双面 GND 铺铜与缝合过孔方案，通过严格 0-DRC 校验。</li>
-          </ul>
-        </article>
-
-        <!-- 6. ESP32/ESP8266 旧空调语音改造 -->
-        <article class="project-card">
-          <div class="project-head">
-            <div>
-              <h3 class="project-title">ESP32 / ESP8266 传统空调智能语音改造方案</h3>
-            </div>
-            <span class="status-pill status-ready">方案与首版固件就绪</span>
-          </div>
-          <div class="tech-chips">
-            <span class="chip">ESP8266 / ESP32</span>
-            <span class="chip">红外收发扩流</span>
-            <span class="chip">巴法云 TCP 005</span>
-            <span class="chip">米家 / 小爱联动</span>
-          </div>
-          <ul class="project-bullets">
-            <li>面向旧家电低成本智能化场景，设计 12–18 元级 BOM 架构（主控板 + 三极管扩流双管红外发射 + HX1838 红外接收）与引脚接线方案。</li>
-            <li>规划巴法云 005 空调协议接入米家与小爱同学的语音指令链路，同步设计原装遥控器按键自动识别协议及 Raw 波形兜底固件。</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- 板块 C：工业自动化、3D 数字孪生与 AI 工程工具链 -->
-    <section id="geek" class="section">
-      <div class="section-head">
-        <h2 class="section-title">三、工业自动化、3D 数字孪生与 AI 工具链</h2>
-        <span class="section-desc">CATIA 自动化、GIS 3D 沙盘、WebGL 离线创意网页、底层系统与多智能体工作流</span>
-      </div>
-
-      <div class="projects-grid">
-        <!-- 11. CATIA V5 机械工程自动化流水线 -->
-        <article class="project-card">
-          <div class="project-head">
-            <div>
-              <h3 class="project-title">CATIA V5 机械工程自动化与 STEP 核验流水线</h3>
-            </div>
-            <span class="status-pill status-design">阶段一收口</span>
-          </div>
-          <div class="tech-chips">
-            <span class="chip">CATIA V5</span>
-            <span class="chip">Python 批处理</span>
-            <span class="chip">STEP 拓扑校验</span>
-            <span class="chip">pytest 17 单测</span>
-          </div>
-          <ul class="project-bullets">
-            <li>搭建许可隔离运行时与参数化四孔板批处理建模脚本，打通原生 <code>.CATPart</code> 自动建模、改长、保存关闭与重开回读闭环。</li>
-            <li>配套 STEP 几何检查器验证两件四孔板闭合实体（14 连通面、4 个 6mm 通孔精度对齐），建立 17 项单元测试回归框架。</li>
-          </ul>
-        </article>
-
-        <!-- 12. 山地校园 3D 数字孪生与交互沙盘（匿名去校名） -->
-        <article class="project-card">
-          <div class="project-head">
-            <div>
-              <h3 class="project-title">山地校园 3D 数字孪生与交互沙盘（阶段一）</h3>
-            </div>
-            <span class="status-pill status-done">阶段一完工</span>
-          </div>
-          <div class="tech-chips">
-            <span class="chip">Blender 5.3</span>
-            <span class="chip">30m DEM / OSM</span>
-            <span class="chip">Vite + Three.js</span>
-            <span class="chip">11.12 MB GLB</span>
-          </div>
-          <ul class="project-bullets">
-            <li>融合高清卫星影像、OSM 矢量与 30m DEM 高程数据，经 Blender 参数化管线建模 40 栋建筑与 14 块山地台地并导出 11.12 MB <code>.glb</code>。</li>
-            <li>开发支持 WASD 真实爬坡漫步、大地图传送、三态光照与录屏的 WebGL 交互沙盘，浏览器端 0 报错通过验收。</li>
-          </ul>
-        </article>
-
-        <!-- 13. 灵枢·琉璃千象 3D 交互展馆 -->
+        <!-- 8. 灵枢·琉璃千象 3D 交互展馆 -->
         <article class="project-card">
           <div class="project-head">
             <div>
@@ -1196,7 +1096,27 @@
           </ul>
         </article>
 
-        <!-- 8. 移动端底层引导与 Android 线刷救砖实战 -->
+        <!-- 9. 原创零外链交互数字艺术与 3D 节日网页合集 -->
+        <article class="project-card">
+          <div class="project-head">
+            <div>
+              <h3 class="project-title">原创零外链交互数字艺术与 3D 节日网页合集（3 件套）</h3>
+            </div>
+            <span class="status-pill status-done">全部离线验收</span>
+          </div>
+          <div class="tech-chips">
+            <span class="chip">原生 WebGL1 HDR</span>
+            <span class="chip">9-tap Bloom</span>
+            <span class="chip">17,777 粒子</span>
+            <span class="chip">Canvas + Web Audio</span>
+          </div>
+          <ul class="project-bullets">
+            <li><strong>《深渊有光》（230.5 KB）</strong>：Canvas + Web Audio 深海声场互动装置，五视口 34 截图验收、82/82 自动断言通过。</li>
+            <li><strong>《星夜鎏金》（153 KB）&amp;《圣诞雪夜》（2.84 MB）</strong>：WebGL1 HDR/Bloom 粒子树与手机交互树，双端离线 0 报错通过。</li>
+          </ul>
+        </article>
+
+        <!-- 10. 移动端底层引导与 Android 线刷救砖实战 -->
         <article class="project-card">
           <div class="project-head">
             <div>
@@ -1216,7 +1136,7 @@
           </ul>
         </article>
 
-        <!-- 9. 多智能体协同与本机 AI 工程工具链 -->
+        <!-- 11. 多智能体协同与本机 AI 工程工具链 -->
         <article class="project-card">
           <div class="project-head">
             <div>
@@ -1231,12 +1151,12 @@
             <span class="chip">Windows 深度适配</span>
           </div>
           <ul class="project-bullets">
-            <li>建立跨模型协同交接规范与总控台体系，打通多终端实时消息互通，统一维护 168 项共享技能入口与 EDA/CAD 自动化操控流。</li>
+            <li>建立跨模型协同交接规范与总控台体系，打通多终端实时消息互通，统一维护 168 项共享技能入口与 EDA 自动化操控流。</li>
             <li>主导开源伴学工具 Vibe Learning 的 Windows 适配与流式 CLI 改造，并完成递归评测框架及多平台检索工具的本地化部署。</li>
           </ul>
         </article>
 
-        <!-- 16. QQ 智能对话桥接与本地语音合成系统 -->
+        <!-- 12. QQ 智能对话桥接与本地语音合成系统 -->
         <article class="project-card">
           <div class="project-head">
             <div>
@@ -1253,28 +1173,6 @@
           <ul class="project-bullets">
             <li>集成 OneBot 协议桥接、端口自适应探测、事件循环假死检测与双看门狗自动拉起机制，实现多服务一键启停稳态运行。</li>
             <li>串联本地 GPT-SoVITS 语音合成与 RVC 实时变声链路（真机语音投递验收通过），并同步搭建基于本地知识库的个人思维档案系统。</li>
-          </ul>
-        </article>
-
-        <!-- 17. 原创零外链交互数字艺术与 3D 节日网页合集 -->
-        <article class="project-card project-card-wide">
-          <div class="project-head">
-            <div>
-              <h3 class="project-title">原创零外链交互数字艺术与 3D 节日网页合集（3 件套）</h3>
-            </div>
-            <span class="status-pill status-done">全部离线验收</span>
-          </div>
-          <div class="tech-chips">
-            <span class="chip">原生 WebGL1 HDR</span>
-            <span class="chip">9-tap Bloom</span>
-            <span class="chip">17,777 粒子</span>
-            <span class="chip">Canvas + Web Audio</span>
-            <span class="chip">零外链单文件 HTML</span>
-          </div>
-          <ul class="project-bullets">
-            <li><strong>《深渊有光》（230.5 KB）</strong>：Canvas + Web Audio 现场合成深海声场的原创互动装置，五视口 34 张截图验收与 82/82 自动化交互断言全通过。</li>
-            <li><strong>《星夜鎏金》3D 粒子圣诞树（153 KB）</strong>：原生 WebGL1 HDR + 双轮 Bloom + 17,777 粒子 + 物理建模八音盒，桌面与手机双端 <code>file://</code> 离线 0 报错通过。</li>
-            <li><strong>《圣诞雪夜》手机互动圣诞树（2.84 MB）</strong>：支持旋转缩放、爱心变形、八份礼物拆解与许愿贺卡生成，六视口 42 项检查通过。</li>
           </ul>
         </article>
       </div>
@@ -1294,7 +1192,7 @@
         </div>
         <div class="skill-card">
           <h3>硬件与仿真工具</h3>
-          <p>了解嘉立创EDA专业版（双层板电源分级、局部沉金 NFC 方案）、Multisim 14.3 稳压电源仿真、VS Code 与 ARM GCC / OpenOCD。</p>
+          <p>了解嘉立创EDA专业版、Multisim 14.3 稳压电源仿真、VS Code 与 ARM GCC / OpenOCD。</p>
         </div>
         <div class="skill-card">
           <h3>仪器与动手能力</h3>
@@ -1309,15 +1207,15 @@
         </div>
         <div class="tl-item">
           <div class="tl-date">2026.11</div>
-          <div class="tl-content"><strong>STM32 寄存器入门、底层救砖与 F407 PCB 方案</strong> —— 跑通 PA0 控 PC13 烧录；完成手机远程客户端 v2.0、实机线刷救砖及 F407 0-DRC 双层板定稿。</div>
+          <div class="tl-content"><strong>STM32 寄存器入门与移动端实战</strong> —— 跑通 PA0 控 PC13 烧录；完成手机远程控制客户端 v2.0 与实机线刷救砖。</div>
         </div>
         <div class="tl-item">
           <div class="tl-date">2026.12 上旬</div>
-          <div class="tl-content"><strong>圣诞树 v2 完工、3D 沙盘与校园应用落地</strong> —— 独立手工焊接圣诞树整板并调试点亮；落地山地校园 3D 沙盘、校园离线课表 v1.2 及 Multisim 稳压电源仿真。</div>
+          <div class="tl-content"><strong>圣诞树 v2 完工、稳压仿真与校园应用落地</strong> —— 独立手工焊接圣诞树整板并调试点亮；完成校园离线课表 v1.2、Multisim 稳压电源仿真与数字展馆。</div>
         </div>
         <div class="tl-item">
           <div class="tl-date">2026.12 下旬（当前）</div>
-          <div class="tl-content"><strong>STM32 蓝牙/独立中断通关与开源发布</strong> —— 真机跑通 PWM 呼吸灯与 HC-05 蓝牙控灯，零参考手写 EXTI 固件；完成巴哈规则检索 6 轮封板、NFC 沉金卡 0-DRC、CATIA 自动化阶段一及 <strong>Win GPU Long OCR</strong> MIT 开源发布。</div>
+          <div class="tl-content"><strong>STM32 蓝牙/独立中断通关与开源发布</strong> —— 真机跑通 PWM 呼吸灯与 HC-05 蓝牙控灯，零参考手写 EXTI 固件；完成巴哈规则检索 6 轮封板、3 件套离线互动网页与 <strong>Win GPU Long OCR</strong> MIT 开源发布。</div>
         </div>
       </div>
     </section>
